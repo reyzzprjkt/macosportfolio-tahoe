@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Inter — bundled locally (public/fonts, from @fontsource/inter) as the
+   fallback for non-Apple devices: Apple hardware resolves -apple-system /
+   SF Pro first and never downloads these; Windows/Android get Inter
+   instead of Segoe UI / Roboto so the UI still looks Mac-like. */
+@font-face { font-family: "Inter"; src: url("/fonts/inter-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+html, body { height: 100%; margin: 0; overscroll-behavior: none; }
+body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", Roboto, sans-serif; }
+
+/* macOS-style scrollbars: thin, transparent track, floating rounded
+   thumb that darkens on hover. Firefox gets the standard properties. */
+* { scrollbar-width: thin; scrollbar-color: rgba(125,125,125,.55) transparent; }
+.dark * { scrollbar-color: rgba(175,175,175,.5) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-corner { background: transparent; }
+*::-webkit-scrollbar-thumb { background: rgba(125,125,125,.45); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(105,105,105,.75); border: 2px solid transparent; background-clip: padding-box; }
+.dark *::-webkit-scrollbar-thumb { background: rgba(190,190,190,.4); border: 2px solid transparent; background-clip: padding-box; }
+.dark *::-webkit-scrollbar-thumb:hover { background: rgba(210,210,210,.65); border: 2px solid transparent; background-clip: padding-box; }
+
+/* Text highlight colour (Settings → Appearance): --highlight is set on the
+   desktop root and resolves to the chosen colour (or the accent). */
+::selection { background: color-mix(in srgb, var(--highlight, #0A84FF) 40%, transparent); }
+
+/* "Show scroll bars: Always" (Settings → Appearance): thumbs stay visible
+   and a touch wider/stronger instead of the faint overlay style. */
+.scrollbars-always * { scrollbar-width: auto; scrollbar-color: rgba(120,120,120,.85) transparent; }
+.scrollbars-always.dark * { scrollbar-color: rgba(185,185,185,.8) transparent; }
+.scrollbars-always *::-webkit-scrollbar { width: 12px; height: 12px; }
+.scrollbars-always *::-webkit-scrollbar-thumb { background: rgba(120,120,120,.7); border: 3px solid transparent; background-clip: padding-box; }
+.scrollbars-always *::-webkit-scrollbar-thumb:hover { background: rgba(100,100,100,.9); border: 3px solid transparent; background-clip: padding-box; }
+.scrollbars-always.dark *::-webkit-scrollbar-thumb { background: rgba(195,195,195,.6); border: 3px solid transparent; background-clip: padding-box; }
+.scrollbars-always.dark *::-webkit-scrollbar-thumb:hover { background: rgba(215,215,215,.8); border: 3px solid transparent; background-clip: padding-box; }
+
+/* Hide scrollbars entirely where scrolling is incidental (mobile Dock). */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+input[type="range"] { cursor: pointer; }
+/* Control Center sliders (Tahoe): slim track, chunky white pill thumb */
+.cc-slider { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: rgba(0,0,0,.15); outline: none; cursor: pointer; }
+.dark .cc-slider { background: rgba(255,255,255,.22); }
+.cc-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 28px; height: 18px; border-radius: 999px; background: #fff; border: none; box-shadow: 0 1px 4px rgba(0,0,0,.3); cursor: pointer; }
+.cc-slider::-moz-range-thumb { width: 28px; height: 18px; border-radius: 999px; background: #fff; border: none; box-shadow: 0 1px 4px rgba(0,0,0,.3); cursor: pointer; }
+.cc-slider::-moz-range-track { height: 6px; border-radius: 999px; background: rgba(0,0,0,.15); }
+@media print { .no-print { display: none !important; } }
+
+/* Leaflet (Maps app, real OpenStreetMap): Tailwind's preflight caps img
+   max-width, which breaks OSM tile layout — undo it inside the map.
+   Custom divIcon pins must not get Leaflet's default white-box styling. */
+.leaflet-container img { max-width: none !important; }
+.leaflet-container { font: inherit; background: #E8E2CF; }
+.dark .leaflet-container { background: #26301F; }
+.osm-pin { background: transparent; border: none; }
